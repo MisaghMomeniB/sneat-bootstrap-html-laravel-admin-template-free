@@ -1,3 +1,27 @@
+## Local checkout notes
+
+This repository contains the Sneat template by ThemeSelection. Original upstream documentation and attribution are preserved below.
+
+The checked-in composer.json declares PHP ^8.2 and Laravel ^12.0; package.json declares Bootstrap 5.3 and Vite 6. The current frontend scripts are dev and build, not prod.
+
+For a fresh, isolated development environment:
+
+```bash
+composer install
+# Create a local .env from .env.example after backing up any existing file.
+php artisan key:generate
+npm install
+npm run dev
+# In another terminal:
+php artisan serve
+```
+
+Configure the database and session/cache drivers in your local environment before running `php artisan migrate` against a disposable database. Use `npm run build` for compiled production assets.
+
+The controllers and Blade views demonstrate dashboard layouts, forms, UI components and authentication screens; the presence of a login template alone does not establish a complete authentication implementation. Review all configuration before deployment: a .env file is tracked in this checkout, so do not reuse it for real secrets. Use a new application key and rotate any previously exposed credentials. Keep upstream license and notices intact.
+
+---
+
 <p align="center"></p>
 
 <p align="center">
